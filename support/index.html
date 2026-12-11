@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support the Ministry | Scotty at Camp</title>
   <meta name="description" content="Partner with Scott Whiting at Grand View Camp. Pray for his ministry, follow the support goal, or give through PayPal so he can keep serving.">
-  <meta name="theme-color" content="#2c4724">
+  <meta name="theme-color" content="#2b4d38">
   <link rel="canonical" href="https://scottyatcamp.com/support/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com">
   <link rel="icon" href="../favicon.ico" sizes="any">
@@ -75,20 +75,25 @@
           <p class="signature">~Scott Whiting</p>
         </div>
         <aside class="letter-tracker">
-          <div class="tracker" id="support-tracker">
+          <div class="tracker" id="support-tracker" data-support-wheel>
+            <p class="update-badge" data-update-badge="support"><span class="update-dot" aria-hidden="true"></span> Updated <span data-update-text>Dec 2026</span></p>
             <div class="tracker-ring">
               <picture>
                 <source type="image/webp" srcset="../assets/support-tracker-headshot-520.webp 520w" sizes="260px">
                 <img src="../assets/support-tracker-headshot-520.jpg" alt="Scott Whiting in a Grand View Camp polo" width="520" height="520" decoding="async">
               </picture>
-              <svg id="support-progressbar" viewBox="0 0 260 260" role="progressbar" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="0" aria-valuetext="$0 of $15,000" aria-label="Support raised">
+              <svg id="support-progressbar" viewBox="0 0 260 260" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent" aria-label="Support goal progress: 0 percent">
                 <circle class="tracker-track" cx="130" cy="130" r="117"></circle>
                 <circle class="tracker-progress" id="support-progress" cx="130" cy="130" r="117"></circle>
+                <g class="tracker-ticks" aria-hidden="true">
+                  <circle class="tracker-tick" data-milestone="25" cx="247" cy="130" r="6"></circle>
+                  <circle class="tracker-tick" data-milestone="50" cx="130" cy="247" r="6"></circle>
+                  <circle class="tracker-tick" data-milestone="75" cx="13" cy="130" r="6"></circle>
+                </g>
               </svg>
             </div>
-            <p class="tracker-percent" id="support-percent">0%</p>
-            <p class="tracker-amount" id="support-amount">$0 of $15,000</p>
-            <p class="tracker-label">Support Raised</p>
+            <p class="tracker-percent" id="support-percent" aria-hidden="true">0%</p>
+            <p class="tracker-caption" data-support-caption>Just getting started</p>
           </div>
         </aside>
       </div>
@@ -114,7 +119,9 @@
       <img src="../assets/icon-link-white-28dp.png" alt="Grand View Camp website (opens in a new tab)" width="56" height="56" loading="lazy" decoding="async">
     </a>
   </footer>
+  <script src="../js/site-config.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/support-tracker.js"></script>
+  <script src="../js/status-badges.js"></script>
 </body>
 </html>

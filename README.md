@@ -20,7 +20,10 @@ The custom domain `https://scottyatcamp.com/` comes later. Do not add a `CNAME` 
 | `404.html` | The page people see when a link misses |
 | `css/styles.css` | All of the styling |
 | `js/nav.js` | Mobile menu, and the snippet that keeps the copyright year current |
-| `js/support-tracker.js` | The support ring. The two numbers to edit are at the top |
+| `js/site-config.js` | The one place for the support goal, prayer date, answered prayers, and camp dates |
+| `js/support-tracker.js` | Draws the support rings from `js/site-config.js` |
+| `js/countdown.js` | Camp-season countdown on the home page |
+| `js/status-badges.js` | The “Updated …” badges and the answered-prayer count |
 | `js/prayer-notes.js` | Turns a `[Praise: ...]` note into a highlighted callout |
 | `assets/` | Photos, the Grand View logo, favicons, and the share image |
 | `favicon.ico` | Browser tab icon |
@@ -51,16 +54,35 @@ To mark something God has already done, keep it in the same list item and add a 
 
 The page turns `[Praise: ...]` into a highlighted praise note. The words stay in the HTML, so you can keep editing them like any other sentence.
 
-## Update the support numbers
+The current list stays at the top. **Past updates** stays closed until someone opens it. When you post a new list, paste the old heading and the old items inside Past updates, then change the heading and the current items.
 
-Open `js/support-tracker.js`. The only numbers you need are at the top:
+The “Updated …” badge and the answered-prayer card read `js/site-config.js`. Set `prayer.lastUpdated` to the same date as the heading. `answeredCount` is how many prayers you want to celebrate, and `answeredHighlights` is the short lines under that count. The truck payoff is the first one.
+
+## Update the support percentage
+
+Open `js/site-config.js`. Under `support`:
 
 ```js
-var SUPPORT_RAISED = 0;
-var SUPPORT_GOAL = 15000;
+support: {
+  raised: 0,
+  goal: 15000,
+  lastUpdated: "Dec 2026"
+}
 ```
 
-`SUPPORT_RAISED` is dollars already given. `SUPPORT_GOAL` is the goal in dollars. Save the file and refresh the Support page. The ring, the percentage, and the “$X of $15,000” line all come from those two numbers.
+`raised` and `goal` are still dollars, but only so the page can divide them. The Support page and the smaller ring on the home page show the percentage and nothing else. They never show a dollar amount. At 0% the caption reads “Just getting started.” Gold ticks at 25%, 50%, and 75% light up once the percentage reaches each one. `lastUpdated` is the “Updated …” badge on the Support page.
+
+## Camp dates
+
+Summer 2027 is already listed in `seasons` inside `js/site-config.js`. Teen 1 starts June 7, 2027, and the season runs through July 30, 2027. Those dates use Arizona time.
+
+Before June 7, the home page counts days, hours, and minutes. From June 7 through July 30 it says “Camp in session” and does not tick. After July 30 it uses the next season in the list. If that summer is not listed yet, it says “Next summer dates coming soon.”
+
+To add a summer, copy the 2027 block and fill in the name, `start`, `end`, and the labels. Also change the plain sentence “Teen 1 starts June 7, 2027.” in `index.html`. That sentence is what people see if the countdown script does not run.
+
+The countdown and the rings stay still if a visitor has asked their device to reduce motion.
+
+The milestone list on About Me is in `about-me/index.html`, in the list with the class `timeline`. The story paragraphs under the photos stay as they are.
 
 ## Add or replace a photo
 

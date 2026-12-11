@@ -132,17 +132,53 @@ def main():
     support = pages["support/index.html"]
     if 'role="progressbar"' not in support or "aria-valuenow" not in support or "aria-valuetext" not in support:
         fail("support page progress wheel is missing progressbar semantics")
-    if "$0 of $15,000" not in support:
-        fail("support page should show a readable $0 of $15,000 label")
+    if 'aria-valuemax="100"' not in support or "percent" not in support:
+        fail("support progress should be measured in percent")
+    if "$" in support:
+        fail("support page should show the goal as a percentage only, with no dollar amounts")
+    if "Just getting started" not in support:
+        fail("support page should include the starting caption")
+    if 'data-update-badge="support"' not in support:
+        fail("support page should include an updated badge")
     if 'r="117"' not in support:
         fail('support wheel circle should keep r="117"')
 
+    if "$" in index:
+        fail("home page should not show dollar amounts")
+    if "data-countdown" not in index or "Teen 1 starts" not in index:
+        fail("home page needs a no-JS camp countdown fallback")
+    if 'data-support-wheel' not in index:
+        fail("home page should include the support teaser")
+
+    prayer = pages["prayer/index.html"]
+    if "<details" not in prayer or "Past updates" not in prayer:
+        fail("prayer page should keep a collapsible Past updates section")
+    if "data-answered-prayers" not in prayer:
+        fail("prayer page should include the answered-prayers card")
+    if 'data-update-badge="prayer"' not in prayer:
+        fail("prayer page should include an updated badge")
+
+    about = pages["about-me/index.html"]
+    if "timeline" not in about or "First Summer at Grand View" not in about or "Full-Time Kitchen Ministry" not in about:
+        fail("about page should include the milestone timeline")
+
+    config = read("js/site-config.js")
+    for key in ("support:", "prayer:", "seasons:", "raised:", "goal:", "lastUpdated:", "answeredCount:", "start:", "end:"):
+        if key not in config:
+            fail(f"js/site-config.js should define {key[:-1]}")
+
     tracker = read("js/support-tracker.js")
-    head = "\n".join(tracker.splitlines()[:12])
-    if "var SUPPORT_RAISED" not in head or "var SUPPORT_GOAL" not in head:
-        fail("SUPPORT_RAISED and SUPPORT_GOAL should stay at the top of js/support-tracker.js")
+    if "SITE_CONFIG" not in tracker:
+        fail("support tracker should read js/site-config.js")
+    if "$" in tracker:
+        fail("support tracker must not format dollar amounts")
     if "735.13" not in tracker:
         fail("support tracker circumference should stay in sync with the SVG circle")
+    countdown = read("js/countdown.js")
+    if "prefers-reduced-motion" not in countdown or "Camp in session" not in countdown:
+        fail("countdown should include the in-session state and reduced motion")
+    if "Next summer dates coming soon" not in countdown:
+        fail("countdown should fall back when the next season is not listed")
     css = read("css/styles.css")
     if "#2b538f" in css or "735.13" not in css:
         fail("styles.css should use the brand palette and the same ring circumference")
