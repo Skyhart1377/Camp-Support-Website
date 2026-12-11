@@ -42,7 +42,7 @@
 */
 window.SITE_CONFIG = {
   support: {
-    raised: 7512,
+    raised: 5435,
     goal: 15000,
     lastUpdated: "Dec 2026"
   },
