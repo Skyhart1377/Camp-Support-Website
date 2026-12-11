@@ -263,9 +263,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 16.5rem;
+  min-height: clamp(18.5rem, 36vw, 24rem);
   margin-top: var(--nav-height);
-  padding: 2.75rem 1.25rem;
+  padding: 3.15rem 1.5rem;
   overflow: hidden;
   text-align: center;
   color: var(--cream);
@@ -288,11 +288,13 @@ a {
 
 .hero-scrim {
   z-index: 1;
+  /* Light enough that the cutting-board grain, knife, and herbs stay visible.
+     Dark enough that cream text still clears WCAG AA on the brightest wood. */
   background: linear-gradient(
     180deg,
-    rgba(30, 58, 40, 0.72) 0%,
-    rgba(27, 38, 30, 0.8) 48%,
-    rgba(27, 38, 30, 0.86) 100%
+    rgba(18, 44, 30, 0.64) 0%,
+    rgba(14, 36, 24, 0.72) 46%,
+    rgba(16, 40, 28, 0.66) 100%
   );
 }
 
@@ -304,7 +306,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 36%;
 }
 
 .hero-copy {
@@ -316,7 +318,7 @@ a {
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-size: clamp(2.15rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.12;
   color: var(--cream);
@@ -617,9 +619,8 @@ hr.rule-strong {
 }
 
 .prayer .wrap {
-  max-width: 46rem;
-  padding-top: 2.5rem;
-  padding-bottom: 3.25rem;
+  padding-top: 2.6rem;
+  padding-bottom: 3.4rem;
 }
 
 .prayer-heading {
@@ -627,10 +628,10 @@ hr.rule-strong {
   padding-bottom: 0.75rem;
   border-bottom: 3px solid var(--gold);
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--forest-deep);
+  line-height: 1.22;
+  color: var(--pine);
   text-wrap: balance;
 }
 
@@ -645,11 +646,11 @@ hr.rule-strong {
 
 .prayer-list li {
   margin: 0;
-  padding: 1rem 1.1rem 1rem 1rem;
-  background: var(--linen);
-  border: 1px solid rgba(30, 58, 40, 0.14);
-  border-left: 4px solid var(--gold-deep);
-  border-radius: 12px;
+  padding: 1.05rem 1.15rem 1.1rem 1.05rem;
+  background: #fffdf8;
+  border: 1px solid rgba(30, 58, 40, 0.1);
+  border-left: 4px solid var(--gold);
+  border-radius: 16px;
   box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
   font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
   line-height: 1.65;
@@ -657,11 +658,11 @@ hr.rule-strong {
 
 .prayer-connect {
   margin: 1.55rem 0 0.35rem;
-  padding: 1.15rem 1.2rem 1.2rem;
-  background: var(--cream);
+  padding: 1.2rem 1.25rem 1.25rem;
+  background: #fffdf8;
   border: 1px solid rgba(30, 58, 40, 0.1);
   border-left: 4px solid var(--gold);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
 }
 
@@ -1291,15 +1292,13 @@ hr.rule-strong {
   text-transform: none;
 }
 
-.home-support-link {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--pine);
-}
-
 .journey {
   background: var(--sage-wash);
+}
+
+.journey .wrap {
+  padding-top: 2.6rem;
+  padding-bottom: 3.35rem;
 }
 
 .journey .section-heading {
@@ -1393,8 +1392,9 @@ hr.rule-strong {
 .carousel-viewport {
   overflow: hidden;
   border-radius: 16px;
-  background: var(--cream);
-  border: 1px solid rgba(30, 58, 40, 0.08);
+  background: #fffdf8;
+  border: 1px solid rgba(30, 58, 40, 0.1);
+  border-top: 3px solid var(--gold);
   box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
 }
 
@@ -1725,7 +1725,7 @@ body.nav-open .back-to-top {
   .home-hero,
   .giving,
   .letter,
-  .letter-panel,
+  .support-body,
   .tone-light,
   .prayer,
   .quote-band,
@@ -1743,19 +1743,34 @@ body.nav-open .back-to-top {
   }
 
   .hero,
-  .home-hero,
-  .giving {
+  .home-hero {
     margin-top: 0 !important;
     min-height: 0 !important;
     padding-top: 0 !important;
   }
 
+  .support-body {
+    margin-top: 0 !important;
+  }
+
+  .support-grid,
+  .path-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .support-aside {
+    position: static !important;
+  }
+
   .hero h1,
   .hero-tagline,
   .hero-copy,
+  .kicker,
   .home-hero h1,
   .home-hero-tagline,
   .home-hero-lead,
+  .support-hero h1,
+  .give-note,
   .quote-band,
   .quote-band p,
   .motto-band,
@@ -1787,7 +1802,8 @@ body.nav-open .back-to-top {
   .letter-card,
   .past-entry,
   .prayer-connect,
-  .partner-panel,
+  .support-aside,
+  .give-card,
   .highlight-card,
   .path-card {
     background: #fff !important;
@@ -1949,8 +1965,8 @@ body.nav-open .back-to-top {
   }
 
   .hero {
-    min-height: 15rem;
-    padding: 2.25rem 1rem;
+    min-height: 17.5rem;
+    padding: 2.5rem 1.15rem;
   }
 
   .hero-home {

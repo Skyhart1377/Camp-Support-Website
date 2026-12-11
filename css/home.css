@@ -1,46 +1,12 @@
-/* Home page redesign.
-   Linked only from index.html. Revert the home commit to restore
-   the earlier banner-and-buttons layout and drop this file. */
+/* Home page layout. Linked only from index.html.
+   The cutting-board photo and scrim come from the shared hero in styles.css. */
 
-.home-hero {
-  position: relative;
-  isolation: isolate;
-  margin-top: var(--nav-height);
-  overflow: hidden;
-  background: var(--cream);
-  color: var(--ink);
-}
-
-.home-hero-accent {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.home-hero-accent picture,
-.home-hero-accent img {
+.hero.home-hero {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.home-hero-accent img {
-  opacity: 0.28;
-}
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    100deg,
-    rgba(250, 248, 243, 0.96) 0%,
-    rgba(250, 248, 243, 0.9) 46%,
-    rgba(250, 248, 243, 0.78) 100%
-  );
+  min-height: 0;
+  padding: 0;
+  text-align: start;
+  color: var(--cream);
 }
 
 .home-hero-grid {
@@ -78,7 +44,7 @@
 }
 
 .home-hero-copy .kicker {
-  color: var(--forest);
+  color: var(--cream);
 }
 
 .home-hero h1 {
@@ -87,7 +53,7 @@
   font-size: clamp(2.4rem, 5vw, 3.7rem);
   font-weight: 700;
   line-height: 1.08;
-  color: var(--pine);
+  color: var(--cream);
   text-wrap: balance;
 }
 
@@ -98,7 +64,7 @@
   font-weight: 600;
   font-style: italic;
   line-height: 1.35;
-  color: var(--forest);
+  color: var(--cream);
   text-wrap: balance;
 }
 
@@ -107,6 +73,7 @@
   max-width: 38em;
   font-size: 1.08rem;
   line-height: 1.65;
+  color: var(--cream);
 }
 
 .home-hero-actions {
@@ -128,24 +95,6 @@
   color: var(--pine);
 }
 
-.home-text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.2rem 0.05rem;
-  border-bottom: 2px solid var(--gold);
-  font-family: var(--font-ui);
-  font-weight: 700;
-  color: var(--forest);
-  text-decoration: none;
-}
-
-.home-text-link:hover,
-.home-text-link:focus-visible {
-  color: var(--pine);
-  border-bottom-color: var(--gold-deep);
-}
-
 .home-highlights .wrap {
   padding-top: 1.85rem;
   padding-bottom: 1.65rem;
@@ -162,8 +111,8 @@
 
 .path-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .path-card {
@@ -171,12 +120,12 @@
   flex-direction: column;
   gap: 0.45rem;
   min-height: 100%;
-  padding: 1.3rem 1.2rem 1.35rem;
+  padding: 1.4rem 1.35rem 1.45rem;
   background: #fffdf8;
   color: var(--ink);
   text-decoration: none;
   border: 1px solid rgba(30, 58, 40, 0.1);
-  border-top: 3px solid transparent;
+  border-top: 3px solid var(--gold);
   border-radius: 16px;
   box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -198,8 +147,9 @@
 
 .path-card:hover,
 .path-card:focus-visible {
-  border-top-color: var(--gold);
-  box-shadow: 0 14px 28px rgba(30, 58, 40, 0.12);
+  border-color: var(--gold);
+  border-top-color: var(--gold-deep);
+  box-shadow: 0 16px 32px rgba(30, 58, 40, 0.12);
   color: var(--ink);
   transform: translateY(-2px);
 }
@@ -241,14 +191,8 @@
 }
 
 @media (max-width: 560px) {
-  .home-hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    width: min(100%, 18rem);
-  }
-
   .home-hero-actions .btn-gold {
-    width: 100%;
+    width: min(100%, 16rem);
   }
 }
 
