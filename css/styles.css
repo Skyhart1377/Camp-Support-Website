@@ -1215,6 +1215,10 @@ hr.rule-strong {
   color: var(--pine);
 }
 
+.journey-heading {
+  text-align: center;
+}
+
 .timeline {
   position: relative;
   display: flex;
@@ -1317,7 +1321,8 @@ html:not(.js) .carousel-slide {
   flex: none;
 }
 
-html:not(.js) .carousel-arrow {
+html:not(.js) .carousel-arrow,
+html:not(.js) .slide-counter {
   display: none;
 }
 
@@ -1343,7 +1348,42 @@ html:not(.js) .carousel-arrow {
   display: grid;
   grid-template-columns: minmax(13rem, 17rem) auto minmax(0, 1fr);
   column-gap: 1.35rem;
-  align-items: stretch;
+  align-items: start;
+}
+
+.slide-counter {
+  margin: 0.15rem 0 0.85rem;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sage);
+}
+
+.carousel .split-media {
+  width: fit-content;
+  max-width: min(17rem, 100%);
+  margin-inline: auto;
+  justify-self: center;
+  align-self: start;
+  padding: 0;
+  line-height: 0;
+  overflow: hidden;
+  background: #fffdf8;
+}
+
+.carousel .split-media picture {
+  display: block;
+}
+
+.carousel .split-media img {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 0;
 }
 
 .slide-divider {

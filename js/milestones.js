@@ -1,7 +1,9 @@
 /* Horizontal milestone carousel on About Me.
    Timeline buttons, arrows, keyboard arrows, and touch swipes
-   share one slide index. Reduced motion skips the slide animation
-   and uses an instant scroll.
+   share one slide index. A visible counter stays in step with that
+   index. Slide heights are locked to the tallest card so the page
+   does not jump. Reduced motion skips the slide animation and uses
+   an instant scroll.
 */
 (function () {
   document.documentElement.classList.add("js");
@@ -15,6 +17,7 @@
   var prev = root.querySelector("[data-milestone-prev]");
   var next = root.querySelector("[data-milestone-next]");
   var live = root.querySelector("[data-milestone-live]");
+  var counter = root.querySelector("[data-milestone-counter]");
   if (!buttons.length || buttons.length !== slides.length || !track || !viewport) return;
 
   var index = 0;
@@ -27,10 +30,27 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function placeLabel() {
+    return (index + 1) + " of " + slides.length;
+  }
+
+  function lockHeight() {
+    for (var i = 0; i < slides.length; i++) slides[i].style.minHeight = "0px";
+    var tallest = 0;
+    for (var j = 0; j < slides.length; j++) {
+      var height = slides[j].offsetHeight;
+      if (height > tallest) tallest = height;
+    }
+    if (!tallest) return;
+    var px = tallest + "px";
+    for (var n = 0; n < slides.length; n++) slides[n].style.minHeight = px;
+  }
+
   function go(nextIndex, shouldScroll) {
     if (nextIndex < 0 || nextIndex >= slides.length) return;
     var changed = !booted || nextIndex !== index;
     index = nextIndex;
+    if (counter) counter.textContent = placeLabel();
     if (changed) {
       track.style.transform = "translate3d(" + (-index * 100) + "%, 0, 0)";
       for (var i = 0; i < slides.length; i++) {
@@ -43,7 +63,10 @@
       }
       if (prev) prev.disabled = index === 0;
       if (next) next.disabled = index === slides.length - 1;
-      if (booted && live) live.textContent = buttons[index].getAttribute("aria-label") || "";
+      if (booted && live) {
+        var name = buttons[index].getAttribute("aria-label") || "";
+        live.textContent = name ? name + ", " + placeLabel() : placeLabel();
+      }
       booted = true;
     }
     if (!shouldScroll) return;
@@ -103,5 +126,11 @@
     tracking = false;
   }, { passive: true });
 
+  var photos = root.querySelectorAll("img");
+  for (var p = 0; p < photos.length; p++) photos[p].addEventListener("load", lockHeight);
+  window.addEventListener("resize", lockHeight);
+  window.addEventListener("load", lockHeight);
+
   go(0, false);
+  lockHeight();
 })();
