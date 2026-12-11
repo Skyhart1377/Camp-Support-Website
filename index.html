@@ -66,39 +66,19 @@
     </section>
     <div class="button-band">
       <div class="button-row">
-        <a class="btn" href="about-me/">About Me</a>
-        <a class="btn" href="prayer/">Prayer</a>
-        <a class="btn" href="support/">Support</a>
+        <a class="btn btn-extra" href="about-me/">About Me</a>
+        <a class="btn btn-extra" href="prayer/">Prayer</a>
+        <a class="btn btn-extra" href="support/">Support</a>
       </div>
     </div>
-    <section class="home-highlights" aria-label="Camp season and support">
-      <div class="wrap highlights-grid">
-        <article class="highlight-card" id="camp-countdown">
+    <section class="home-highlights" aria-label="Camp season">
+      <div class="wrap">
+        <article class="highlight-card highlight-countdown" id="camp-countdown">
           <p class="kicker" data-countdown-kicker>Camp season</p>
           <h2 class="highlight-title" data-countdown-title>Camp countdown</h2>
           <div data-countdown-panel>
             <p class="countdown-fallback">Teen 1 starts June 7, 2027.</p>
           </div>
-        </article>
-        <article class="highlight-card">
-          <p class="kicker">Support</p>
-          <h2 class="highlight-title">Partnership goal</h2>
-          <div class="tracker tracker-compact" data-support-wheel>
-            <div class="tracker-ring">
-              <svg viewBox="0 0 120 120" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent" aria-label="Support goal progress: 0 percent">
-                <circle class="tracker-track" cx="60" cy="60" r="46"></circle>
-                <circle class="tracker-progress" cx="60" cy="60" r="46"></circle>
-                <g class="tracker-ticks" aria-hidden="true">
-                  <circle class="tracker-tick" data-milestone="25" cx="106" cy="60" r="3.5"></circle>
-                  <circle class="tracker-tick" data-milestone="50" cx="60" cy="106" r="3.5"></circle>
-                  <circle class="tracker-tick" data-milestone="75" cx="14" cy="60" r="3.5"></circle>
-                </g>
-              </svg>
-              <p class="tracker-percent tracker-percent-center" aria-hidden="true">0%</p>
-            </div>
-            <p class="tracker-caption" data-support-caption>Just getting started</p>
-          </div>
-          <a class="btn btn-support" href="support/">Partner with me</a>
         </article>
       </div>
     </section>
@@ -121,6 +101,24 @@
           <p>By God’s gracious calling, I have the joy and privilege of partnering with Grand View as we partner with our local churches to accomplish their mission. Behind the scenes in the kitchen, I get to plan and prepare nourishing, delicious food that keeps campers energized for worship, games, and life-changing conversations. It is an honor to serve in this way—knowing that a warm meal can open hearts, strengthen community, and play a small but real part in pointing young people toward Jesus. I look forward to many more years here watching God use something as simple as food to do something with eternal significance.</p>
         </div>
       </div>
+      <div class="home-support-teaser">
+        <div class="tracker tracker-compact" data-support-wheel>
+          <div class="tracker-ring">
+            <svg viewBox="0 0 120 120" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent" aria-label="Support goal progress: 0 percent">
+              <circle class="tracker-track" cx="60" cy="60" r="46"></circle>
+              <circle class="tracker-progress" cx="60" cy="60" r="46"></circle>
+              <g class="tracker-ticks" aria-hidden="true">
+                <circle class="tracker-tick" data-milestone="25" cx="106" cy="60" r="3.5"></circle>
+                <circle class="tracker-tick" data-milestone="50" cx="60" cy="106" r="3.5"></circle>
+                <circle class="tracker-tick" data-milestone="75" cx="14" cy="60" r="3.5"></circle>
+              </g>
+            </svg>
+            <p class="tracker-percent tracker-percent-center" aria-hidden="true">0%</p>
+          </div>
+          <p class="tracker-caption" data-support-caption>Just getting started</p>
+        </div>
+        <a class="home-support-link" href="support/">Partnership progress</a>
+      </div>
     </section>
     <div class="motto-band">
       <p>My Personal Motto:<br>"Good food makes a happy belly, and a happy belly helps<br>open the heart of campers for what God has to teach them."</p>
@@ -135,6 +133,7 @@
     <a class="footer-camp" href="https://www.grandviewcamp.org/" target="_blank" rel="noopener noreferrer">
       <img src="assets/icon-link-white-28dp.png" alt="Grand View Camp website (opens in a new tab)" width="56" height="56" loading="lazy" decoding="async">
     </a>
+    <a class="back-to-top" href="#main">Back to top</a>
   </footer>
   <script src="js/site-config.js"></script>
   <script src="js/nav.js"></script>

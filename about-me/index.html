@@ -62,93 +62,107 @@
         <h1>About Me</h1>
       </div>
     </section>
-    <section class="journey" aria-labelledby="milestones-heading">
+    <hr class="rule rule-strong">
+    <section class="journey" id="milestone-stage" aria-labelledby="milestones-heading">
       <div class="wrap journey-wrap">
         <h2 id="milestones-heading" class="section-heading">Milestones</h2>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <a class="timeline-link" href="#growth-in-college">
+        <ol class="timeline" role="tablist" aria-label="Milestones">
+          <li class="timeline-item" role="presentation">
+            <button class="timeline-link is-active" type="button" role="tab" id="tab-college" aria-selected="true" aria-controls="milestone-college" data-milestone="0" aria-label="2019: College">
               <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2019</span>
-              <span class="timeline-label">College</span>
-            </a>
+              <span class="timeline-point">2019: College</span>
+            </button>
           </li>
-          <li class="timeline-item">
-            <a class="timeline-link" href="#intro-to-camp">
+          <li class="timeline-item" role="presentation">
+            <button class="timeline-link" type="button" role="tab" id="tab-summer" aria-selected="false" aria-controls="milestone-summer" data-milestone="1" tabindex="-1" aria-label="2023: First Summer at Grand View">
               <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2023</span>
-              <span class="timeline-label">First Summer at Grand View</span>
-            </a>
+              <span class="timeline-point">2023: First Summer</span>
+            </button>
           </li>
-          <li class="timeline-item">
-            <a class="timeline-link" href="#full-time-kitchen">
+          <li class="timeline-item" role="presentation">
+            <button class="timeline-link" type="button" role="tab" id="tab-full-time" aria-selected="false" aria-controls="milestone-full-time" data-milestone="2" tabindex="-1" aria-label="2024: Full-Time Kitchen Ministry">
               <span class="timeline-node" aria-hidden="true"></span>
-              <span class="timeline-year">2024</span>
-              <span class="timeline-label">Full-Time Kitchen Ministry</span>
-            </a>
+              <span class="timeline-point">2024: Full-Time</span>
+            </button>
           </li>
         </ol>
-      </div>
-    </section>
-    <section class="tone-dark">
-      <div class="wrap split">
-        <figure class="split-media">
-          <picture>
-      <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-2019-2024-graduation-560.webp 560w, ../assets/about-2019-2024-graduation-840.webp 840w, ../assets/about-2019-2024-graduation-1200.webp 1200w">
-      <img src="../assets/about-2019-2024-graduation-840.jpg" srcset="../assets/about-2019-2024-graduation-560.jpg 560w, ../assets/about-2019-2024-graduation-840.jpg 840w, ../assets/about-2019-2024-graduation-1200.jpg 1200w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting in a black graduation cap and gown at his college commencement" width="1200" height="1319" decoding="async">
-    </picture>
-        </figure>
-        <div class="split-copy prose measure">
-          <h2 id="growth-in-college" class="section-heading">2019-2024: Growth in College</h2>
+        <div class="carousel" id="milestone-carousel" role="region" aria-roledescription="carousel" aria-label="Milestone stories">
+          <button class="carousel-arrow carousel-prev" type="button" data-milestone-prev aria-label="Previous milestone" disabled>
+            <span class="carousel-chevron carousel-chevron-prev" aria-hidden="true"></span>
+          </button>
+          <div class="carousel-viewport" data-milestone-viewport tabindex="0">
+            <div class="carousel-track" data-milestone-track>
+              <div class="carousel-slide" id="milestone-college" data-milestone-slide role="tabpanel" aria-labelledby="tab-college">
+                <div class="slide-split">
+            <figure class="split-media">
+              <picture>
+              <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-2019-2024-graduation-560.webp 560w, ../assets/about-2019-2024-graduation-840.webp 840w, ../assets/about-2019-2024-graduation-1200.webp 1200w">
+              <img src="../assets/about-2019-2024-graduation-840.jpg" srcset="../assets/about-2019-2024-graduation-560.jpg 560w, ../assets/about-2019-2024-graduation-840.jpg 840w, ../assets/about-2019-2024-graduation-1200.jpg 1200w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting in a black graduation cap and gown at his college commencement" width="1200" height="1319" decoding="async">
+              </picture>
+            </figure>
+                  <div class="slide-divider" aria-hidden="true"></div>
+                  <div class="split-copy prose measure">
+                    <h3 id="growth-in-college" class="section-heading">2019-2024: Growth in College</h3>
           <p>My journey toward full-time ministry truly began during my college years at International Baptist College and Seminary. I enrolled primarily to sharpen my musical abilities and to dive deeper into Scripture—not just to gain head knowledge, but to learn how to walk with God in real, everyday ways.</p>
           <p>The path, however, wasn’t nearly as straightforward as I’d imagined. Coming out of a pretty isolated “hermit” season of life, I had a lot to learn about relating to people, building friendships, and functioning in community. Those first couple of years were stretching, to say the least! To give myself room to grow and better cover my college expenses, I intentionally slowed my pace and turned what was meant to be a four-year degree into five. That way I could better balance my life as a student as well as my job as a cook in the college&#x27;s dining hall.</p>
           <p>Looking back, I’m so thankful for that extra year. God knew I needed it as He worked to reshape my heart for hospitality and service. In the process I discovered the quiet joy of feeding people, listening to their stories, seeing how something as simple as a good meal can open doors for gospel conversations. Thankfully, the Lord allowed me to graduate debt-free, which I believe really set me up for the plans God had for my life.</p>
-        </div>
-      </div>
-    </section>
-    <hr class="rule">
-    <section class="tone-light">
-      <div class="wrap split split-reverse">
-        <div class="split-copy prose measure">
-          <h2 id="intro-to-camp" class="section-heading">Summer 2023: Intro to Camp</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-slide" id="milestone-summer" data-milestone-slide role="tabpanel" aria-labelledby="tab-summer">
+                <div class="slide-split">
+            <figure class="split-media">
+              <picture>
+              <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-summer-2023-guitar-at-camp-560.webp 560w, ../assets/about-summer-2023-guitar-at-camp-840.webp 840w, ../assets/about-summer-2023-guitar-at-camp-1200.webp 1200w">
+              <img src="../assets/about-summer-2023-guitar-at-camp-840.jpg" srcset="../assets/about-summer-2023-guitar-at-camp-560.jpg 560w, ../assets/about-summer-2023-guitar-at-camp-840.jpg 840w, ../assets/about-summer-2023-guitar-at-camp-1200.jpg 1200w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting holding an acoustic guitar outside the Grand View Camp lodge, wearing an apron and an oven mitt" width="1200" height="1461"
+              loading="lazy" decoding="async">
+              </picture>
+            </figure>
+                  <div class="slide-divider" aria-hidden="true"></div>
+                  <div class="split-copy prose measure">
+                    <h3 id="intro-to-camp" class="section-heading">Summer 2023: Intro to Camp</h3>
           <p>In the summer of 2023, I had no intention of serving in camp ministry—I’d always assumed that world wasn’t for me. My original plan was to return home, work a regular job, and save money for my final year of college. Yet as the semester was coming to an end, that path began to feel strangely empty; I couldn’t shake the sense that God had something different in mind. After several honest conversations with my mentor, he gently challenged me to send out a few camp applications and simply see where the Lord might lead.</p>
           <p>As you might guess, one of those applications brought me to Grand View, where I was hired onto the kitchen team. That summer stretched me in ways I never anticipated—through late-night dish sessions with staff, early-morning conversations with my kitchen manager while making pancakes, and the joyful chaos of feeding hundreds of hungry kids. In the midst of the heat, the hurry, and the countless little acts of service, God met me powerfully. Revealing to me that He put me exactly where I needed to be for the next season of growth—and, unbeknownst to me at the time, the first step in God’s much larger plan to keep me here in full-time ministry.</p>
-        </div>
-        <figure class="split-media">
-          <picture>
-      <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-summer-2023-guitar-at-camp-560.webp 560w, ../assets/about-summer-2023-guitar-at-camp-840.webp 840w, ../assets/about-summer-2023-guitar-at-camp-1200.webp 1200w">
-      <img src="../assets/about-summer-2023-guitar-at-camp-840.jpg" srcset="../assets/about-summer-2023-guitar-at-camp-560.jpg 560w, ../assets/about-summer-2023-guitar-at-camp-840.jpg 840w, ../assets/about-summer-2023-guitar-at-camp-1200.jpg 1200w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting holding an acoustic guitar outside the Grand View Camp lodge, wearing an apron and an oven mitt" width="1200" height="1461"
-      loading="lazy" decoding="async">
-    </picture>
-        </figure>
-      </div>
-    </section>
-    <hr class="rule">
-    <section class="tone-dark">
-      <div class="wrap split">
-        <figure class="split-media">
-          <picture>
-      <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-2024-present-scott-portrait-trees-560.webp 560w, ../assets/about-2024-present-scott-portrait-trees-840.webp 840w, ../assets/about-2024-present-scott-portrait-trees-1152.webp 1152w">
-      <img src="../assets/about-2024-present-scott-portrait-trees-840.jpg" srcset="../assets/about-2024-present-scott-portrait-trees-560.jpg 560w, ../assets/about-2024-present-scott-portrait-trees-840.jpg 840w, ../assets/about-2024-present-scott-portrait-trees-1152.jpg 1152w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting smiling among the pine trees in a blue plaid shirt" width="1152" height="1480"
-      loading="lazy" decoding="async">
-    </picture>
-        </figure>
-        <div class="split-copy prose measure">
-          <h2 id="full-time-kitchen" class="section-heading">2024-Present: Grand View Full-Time</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="carousel-slide" id="milestone-full-time" data-milestone-slide role="tabpanel" aria-labelledby="tab-full-time">
+                <div class="slide-split">
+            <figure class="split-media">
+              <picture>
+              <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="../assets/about-2024-present-scott-portrait-trees-560.webp 560w, ../assets/about-2024-present-scott-portrait-trees-840.webp 840w, ../assets/about-2024-present-scott-portrait-trees-1152.webp 1152w">
+              <img src="../assets/about-2024-present-scott-portrait-trees-840.jpg" srcset="../assets/about-2024-present-scott-portrait-trees-560.jpg 560w, ../assets/about-2024-present-scott-portrait-trees-840.jpg 840w, ../assets/about-2024-present-scott-portrait-trees-1152.jpg 1152w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting smiling among the pine trees in a blue plaid shirt" width="1152" height="1480"
+              loading="lazy" decoding="async">
+              </picture>
+            </figure>
+                  <div class="slide-divider" aria-hidden="true"></div>
+                  <div class="split-copy prose measure">
+                    <h3 id="full-time-kitchen" class="section-heading">2024-Present: Grand View Full-Time</h3>
           <p>I never expected to return back to camp.  I was graduating.  I had to figure out where I was going to live?  How would I afford rent? What was I even going to do and how was I supposed to glorify God as a college graduate?  I had 20 different prayers all at once and for months I had no answer to any of them. Then all of a sudden God started answering prayers, starting with a single email from Grand View&#x27;s Executive Director and Chief Storyteller - Matt Wilson - to meet over lunch to catch up as he was in the area. This would also lead to him offering me the opportunity to partner with Grand View full time.</p>
           <p>After meeting with Matt Wilson over lunch and hearing about the offer he wanted to make, every fiber of my being was telling me to take the job, and I&#x27;m confident that that was the leading of the Holy Spirit. After taking a week to pray and talk to my mentors about it I accepted the job.  Upon graduating from college debt-free, I jumped straight into the 2024 summer season and have been loving it here ever since.</p>
           <p>Being here, God has taught me a lot of lessons, and plenty more still.  I deeply pray that the Lord will keep me here for a long time and grow me in new ways as I continue to make meals for our many guests year-round.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-arrow carousel-next" type="button" data-milestone-next aria-label="Next milestone">
+            <span class="carousel-chevron carousel-chevron-next" aria-hidden="true"></span>
+          </button>
         </div>
+        <p class="visually-hidden" data-milestone-live aria-live="polite"></p>
       </div>
     </section>
-    <hr class="rule">
+    <hr class="rule rule-strong">
   </main>
   <footer class="site-footer">
     <p>COPYRIGHT ©<span data-copyright-year>2027</span>, SCOTT WHITING.  ALL RIGHTS RESERVED.</p>
     <a class="footer-camp" href="https://www.grandviewcamp.org/" target="_blank" rel="noopener noreferrer">
       <img src="../assets/icon-link-white-28dp.png" alt="Grand View Camp website (opens in a new tab)" width="56" height="56" loading="lazy" decoding="async">
     </a>
+    <a class="back-to-top" href="#main">Back to top</a>
   </footer>
   <script src="../js/nav.js"></script>
+  <script src="../js/milestones.js"></script>
 </body>
 </html>

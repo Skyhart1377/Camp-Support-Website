@@ -151,8 +151,8 @@ def main():
         fail("home page should include the support teaser")
 
     prayer = pages["prayer/index.html"]
-    if "<details" not in prayer or "Past updates" not in prayer:
-        fail("prayer page should keep a collapsible Past updates section")
+    if "<details" not in prayer or "past updates" not in prayer.lower():
+        fail("prayer page should keep a collapsible Past Updates section")
     if "data-answered-prayers" not in prayer:
         fail("prayer page should include the answered-prayers card")
     if 'data-update-badge="prayer"' not in prayer:
