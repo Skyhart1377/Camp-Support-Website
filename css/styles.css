@@ -623,6 +623,65 @@ hr.rule-strong {
   padding-bottom: 3.4rem;
 }
 
+.prayer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 22rem);
+  gap: 1.75rem 2.25rem;
+  align-items: start;
+}
+
+.prayer-aside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.prayer-aside .prayer-connect-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.prayer-aside .prayer-connect-link {
+  width: 100%;
+}
+
+.prayer-connect .page-tools {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(30, 58, 40, 0.1);
+}
+
+.prayer-connect .share-page {
+  width: 100%;
+}
+
+.prayer-connect .share-status:empty {
+  min-height: 0;
+}
+
+@media (min-width: 861px) and (min-height: 760px) {
+  .prayer-aside {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.25rem);
+  }
+}
+
+@media (max-width: 860px) {
+  .prayer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .prayer-aside {
+    position: static;
+    max-width: 24rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
 .prayer-heading {
   margin: 0 0 1.35rem;
   padding-bottom: 0.75rem;
@@ -657,8 +716,8 @@ hr.rule-strong {
 }
 
 .prayer-connect {
-  margin: 1.55rem 0 0.35rem;
-  padding: 1.2rem 1.25rem 1.25rem;
+  margin: 0;
+  padding: 1.2rem 1.25rem 1.15rem;
   background: #fffdf8;
   border: 1px solid rgba(30, 58, 40, 0.1);
   border-left: 4px solid var(--gold);
@@ -1259,39 +1318,6 @@ hr.rule-strong {
   color: var(--sage);
 }
 
-.home-support-teaser {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  width: min(var(--content), 100%);
-  margin: 0 auto;
-  padding: 0 1.5rem 1.75rem;
-}
-
-.home-support-teaser .tracker-compact {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  max-width: none;
-  margin: 0;
-}
-
-.home-support-teaser .tracker-ring {
-  width: 72px;
-}
-
-.home-support-teaser .tracker-percent-center {
-  font-size: 0.92rem;
-}
-
-.home-support-teaser .tracker-caption {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
 .journey {
   background: var(--sage-wash);
 }
@@ -1754,11 +1780,14 @@ body.nav-open .back-to-top {
   }
 
   .support-grid,
+  .prayer-grid,
+  .highlights-row,
   .path-row {
     grid-template-columns: 1fr !important;
   }
 
-  .support-aside {
+  .support-aside,
+  .prayer-aside {
     position: static !important;
   }
 

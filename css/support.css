@@ -91,7 +91,7 @@
 
 .give-card {
   width: 100%;
-  text-align: center;
+  text-align: start;
 }
 
 .give-card .btn-support {
@@ -99,10 +99,22 @@
 }
 
 .give-note {
-  margin: 0.8rem 0 0;
+  margin: 0.9rem 0 0;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--ink);
+  text-align: start;
+  text-wrap: pretty;
+}
+
+.give-note + .give-note {
+  margin-top: 0.75rem;
+}
+
+.give-note a {
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 861px) and (min-height: 760px) {
