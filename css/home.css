@@ -100,6 +100,58 @@
   padding-bottom: 1.65rem;
 }
 
+.highlights-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.home-highlights .highlight-countdown {
+  max-width: none;
+  margin: 0;
+  height: 100%;
+}
+
+.highlight-support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  height: 100%;
+}
+
+.highlight-support .kicker {
+  margin-bottom: 0.65rem;
+}
+
+.highlight-support .tracker-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 16rem;
+  margin: 0;
+}
+
+.highlight-support .tracker-ring {
+  width: 160px;
+}
+
+.highlight-support .tracker-percent-center {
+  font-size: 1.75rem;
+}
+
+.highlight-support .tracker-caption {
+  margin: 0;
+  max-width: 14rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
 .home-paths {
   background: var(--cream);
 }
@@ -155,16 +207,22 @@
 }
 
 .mission .wrap {
-  padding-bottom: 0.35rem;
+  padding-bottom: 2.75rem;
+}
+
+.mission .measure {
+  margin-inline: auto;
 }
 
 .mission .section-heading {
   color: var(--forest-deep);
+  text-align: center;
 }
 
 @media (max-width: 860px) {
   .home-hero-grid,
-  .path-row {
+  .path-row,
+  .highlights-row {
     grid-template-columns: 1fr;
   }
 
@@ -182,11 +240,6 @@
 
   .home-hero-actions {
     justify-content: center;
-  }
-
-  .mission .measure {
-    margin-left: auto;
-    margin-right: auto;
   }
 }
 
