@@ -173,6 +173,28 @@ a {
   box-shadow: inset 0 -2px 0 var(--gold);
 }
 
+@media (min-width: 721px) {
+  .nav-links a {
+    position: relative;
+  }
+
+  .nav-links a[aria-current="page"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav-links a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.28rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #e5a93c;
+  }
+}
+
 .nav-links a:hover {
   background: rgba(229, 169, 60, 0.18);
 }
@@ -628,8 +650,75 @@ hr.rule-strong {
   border: 1px solid rgba(30, 58, 40, 0.14);
   border-left: 4px solid var(--gold-deep);
   border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
   font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
   line-height: 1.65;
+}
+
+.prayer-connect {
+  margin: 1.55rem 0 0.35rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  background: var(--cream);
+  border: 1px solid rgba(30, 58, 40, 0.1);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
+}
+
+.prayer-connect h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pine);
+}
+
+.prayer-connect p {
+  margin: 0 0 0.9rem;
+}
+
+.prayer-connect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.prayer-connect-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  border: 1px solid var(--forest);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.prayer-connect-link:hover,
+.prayer-connect-link:focus-visible {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--cream);
+}
+
+.prayer-connect-link-quiet {
+  background: transparent;
+  color: var(--pine);
+  border-color: rgba(229, 169, 60, 0.95);
+}
+
+.prayer-connect-link-quiet:hover,
+.prayer-connect-link-quiet:focus-visible {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--pine);
 }
 
 .praise-note {
@@ -900,6 +989,7 @@ hr.rule-strong {
   background: #e5a93c;
   overflow: hidden;
   color: #1e3a28;
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
 }
 
 .past-updates > summary {
@@ -1029,6 +1119,7 @@ hr.rule-strong {
   background: transparent;
   border: 0;
   border-radius: 0;
+  box-shadow: none;
 }
 
 .page-tools {
@@ -1049,8 +1140,8 @@ hr.rule-strong {
   font-weight: 700;
   line-height: 1.2;
   border-radius: 999px;
-  min-height: 36px;
-  padding: 0.35rem 0.85rem;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
   cursor: pointer;
 }
 
@@ -1094,7 +1185,7 @@ hr.rule-strong {
   border-top: 3px solid var(--gold);
   border-radius: 16px;
   padding: 1.35rem 1.25rem 1.45rem;
-  box-shadow: 0 10px 28px rgba(30, 58, 40, 0.06);
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
 }
 
 .kicker {
@@ -1304,6 +1395,7 @@ hr.rule-strong {
   border-radius: 16px;
   background: var(--cream);
   border: 1px solid rgba(30, 58, 40, 0.08);
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
 }
 
 html:not(.js) .carousel-viewport {
@@ -1611,6 +1703,147 @@ body.nav-open .back-to-top {
   }
 }
 
+/* ----- Print ----- */
+
+@media print {
+  .site-header,
+  .nav-toggle,
+  .nav-links,
+  .site-footer,
+  .back-to-top,
+  .page-tools,
+  .skip-link,
+  .hero-media,
+  .hero-scrim,
+  .home-hero-accent {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .hero,
+  .home-hero,
+  .giving,
+  .letter,
+  .letter-panel,
+  .tone-light,
+  .prayer,
+  .quote-band,
+  .motto-band,
+  .title-band,
+  .give-band,
+  .support-band,
+  .button-band,
+  .contact,
+  .home-highlights,
+  .home-paths,
+  .journey {
+    background: #fff !important;
+    color: #1b261e !important;
+  }
+
+  .hero,
+  .home-hero,
+  .giving {
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero h1,
+  .hero-tagline,
+  .hero-copy,
+  .home-hero h1,
+  .home-hero-tagline,
+  .home-hero-lead,
+  .quote-band,
+  .quote-band p,
+  .motto-band,
+  .motto-band p,
+  .title-band,
+  .title-band h2,
+  .give-band,
+  .give-inner,
+  .section-heading,
+  .prayer-heading,
+  .prayer-connect,
+  .prayer-connect h2,
+  .letter-card,
+  .letter-card h2,
+  .giving h1,
+  a,
+  .btn,
+  .prayer-connect-link,
+  .partner-option,
+  .partner-option-title,
+  .partner-option-copy,
+  .path-card,
+  .path-card h2,
+  .path-card p {
+    color: #1b261e !important;
+  }
+
+  .prayer-list li,
+  .letter-card,
+  .past-entry,
+  .prayer-connect,
+  .partner-panel,
+  .highlight-card,
+  .path-card {
+    background: #fff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .prayer-list li {
+    border: 1px solid #c5cdc6 !important;
+    border-left: 4px solid #1e3a28 !important;
+  }
+
+  .letter .prose,
+  .letter-card .prose {
+    max-width: none;
+    font-size: 12pt;
+    line-height: 1.55;
+  }
+
+  .prayer-list {
+    gap: 0.65rem;
+  }
+
+  .prayer-heading,
+  .letter-card h2,
+  .giving h1 {
+    break-after: avoid;
+  }
+
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
+
+  .past-updates,
+  .season-group {
+    border-color: #1e3a28 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .past-updates > summary,
+  .season-group > summary {
+    background: #fff !important;
+    color: #1b261e !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  @page {
+    margin: 0.75in;
+  }
+}
+
 /* ----- Mobile ----- */
 
 @media (max-width: 860px) {
@@ -1726,6 +1959,34 @@ body.nav-open .back-to-top {
 
   body.nav-open {
     overflow: hidden;
+  }
+
+  .past-updates > summary,
+  .season-group > summary,
+  .answered-badge,
+  .share-page,
+  .prayer-connect-link {
+    min-height: 44px;
+  }
+
+  .past-updates > summary {
+    padding: 1rem 1.15rem;
+  }
+
+  .past-updates-body {
+    padding: 0.75rem 1rem 1.3rem;
+  }
+
+  .season-group {
+    margin-top: 0.7rem;
+  }
+
+  .season-group > summary {
+    padding: 0.95rem 0.45rem;
+  }
+
+  .past-entry {
+    padding-bottom: 1.05rem;
   }
 }
 
