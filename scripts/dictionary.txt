@@ -1,0 +1,21 @@
+# Camp, ministry, and name words the spell checker should accept.
+scott
+scotty
+whiting
+kaitlyn
+paypal
+dropdown
+camper
+campers
+storyteller
+unbeknownst
+matt
+wilson
+jesus
+christ
+lord
+god
+scripture
+gospel
+seminary
+intro
