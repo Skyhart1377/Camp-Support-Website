@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
   <link rel="preload" as="image" type="image/webp" href="assets/banner-cutting-board-greens-1280.webp" imagesrcset="assets/banner-cutting-board-greens-800.webp 800w, assets/banner-cutting-board-greens-1280.webp 1280w, assets/banner-cutting-board-greens-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scotty at Camp">
@@ -51,49 +52,66 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero hero-home">
-      <div class="hero-media" aria-hidden="true">
-      <picture>
-        <source type="image/webp" sizes="100vw" srcset="assets/banner-cutting-board-greens-800.webp 800w, assets/banner-cutting-board-greens-1280.webp 1280w, assets/banner-cutting-board-greens-1920.webp 1920w">
-        <img src="assets/banner-cutting-board-greens-1280.jpg" srcset="assets/banner-cutting-board-greens-800.jpg 800w, assets/banner-cutting-board-greens-1280.jpg 1280w, assets/banner-cutting-board-greens-1920.jpg 1920w" sizes="100vw" alt="" width="1280" height="848" decoding="async" fetchpriority="high">
-      </picture>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <h1>Scott Whiting</h1>
-        <p class="hero-tagline">"Glorifying God by Serving<br>Local Churches"</p>
+    <section class="home-hero">
+      <div class="home-hero-accent" aria-hidden="true">
+        <picture>
+          <source type="image/webp" sizes="100vw" srcset="assets/banner-cutting-board-greens-800.webp 800w, assets/banner-cutting-board-greens-1280.webp 1280w, assets/banner-cutting-board-greens-1920.webp 1920w">
+          <img src="assets/banner-cutting-board-greens-1280.jpg" srcset="assets/banner-cutting-board-greens-800.jpg 800w, assets/banner-cutting-board-greens-1280.jpg 1280w, assets/banner-cutting-board-greens-1920.jpg 1920w" sizes="100vw" alt="" width="1280" height="848" decoding="async">
+        </picture>
+      </div>
+      <div class="wrap home-hero-grid">
+        <figure class="home-portrait">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 860px) min(22rem, calc(100vw - 3rem)), 22rem" srcset="assets/home-scott-portrait-plaid-shirt-560.webp 560w, assets/home-scott-portrait-plaid-shirt-840.webp 840w, assets/home-scott-portrait-plaid-shirt-1152.webp 1152w">
+            <img src="assets/home-scott-portrait-plaid-shirt-840.jpg" srcset="assets/home-scott-portrait-plaid-shirt-560.jpg 560w, assets/home-scott-portrait-plaid-shirt-840.jpg 840w, assets/home-scott-portrait-plaid-shirt-1152.jpg 1152w" sizes="(max-width: 860px) min(22rem, calc(100vw - 3rem)), 22rem" alt="Scott Whiting smiling outdoors in a blue plaid shirt, with pine trees behind him" width="1152" height="1398" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>
+        <div class="home-hero-copy">
+          <p class="kicker">Grand View Camp</p>
+          <h1>Scott Whiting</h1>
+          <p class="home-hero-tagline">"Glorifying God by Serving Local Churches"</p>
+          <p class="home-hero-lead">I serve in full-time kitchen ministry at Grand View Camp, where meals around the table help campers open their hearts to the gospel.</p>
+          <div class="home-hero-actions">
+            <a class="btn btn-gold" href="support/">Partner With Me</a>
+            <a class="home-text-link" href="about-me/">Read My Story</a>
+          </div>
+        </div>
       </div>
     </section>
-    <div class="button-band">
-      <div class="button-row">
-        <a class="btn btn-extra" href="about-me/">About Me</a>
-        <a class="btn btn-extra" href="prayer/">Prayer</a>
-        <a class="btn btn-extra" href="support/">Support</a>
-      </div>
-    </div>
-    <section class="home-highlights" aria-label="Camp season">
+    <section class="home-highlights" aria-label="Summer Camp 2027 countdown">
       <div class="wrap">
         <article class="highlight-card highlight-countdown" id="camp-countdown">
-          <p class="kicker" data-countdown-kicker>Camp season</p>
-          <h2 class="highlight-title" data-countdown-title>Camp countdown</h2>
+          <p class="kicker" data-countdown-kicker>Summer Camp 2027</p>
+          <h2 class="highlight-title" data-countdown-title>Teen 1</h2>
           <div data-countdown-panel>
             <p class="countdown-fallback">Teen 1 starts June 7, 2027.</p>
           </div>
         </article>
       </div>
     </section>
+    <section class="home-paths" aria-label="Ways to walk with the ministry">
+      <div class="wrap">
+        <div class="path-row">
+          <a class="path-card" href="about-me/">
+            <h2>The Ministry</h2>
+            <p>See how God led me from the college kitchen into full-time ministry at Grand View.</p>
+          </a>
+          <a class="path-card" href="prayer/">
+            <h2>Pray With Me</h2>
+            <p>Pray for campers, summer preparation, and my church family. You can also send a note that you are praying.</p>
+          </a>
+          <a class="path-card" href="support/">
+            <h2>Partner Financially</h2>
+            <p>Join in with monthly support or a one-time gift through PayPal.</p>
+          </a>
+        </div>
+      </div>
+    </section>
     <div class="quote-band">
       <p>"Grand View exists to glorify God by serving local churches, through using the unique atmosphere of camp to display the good news of Jesus Christ."</p>
     </div>
-    <section class="tone-light">
-      <div class="wrap split">
-        <figure class="split-media">
-          <picture>
-      <source type="image/webp" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" srcset="assets/home-scott-portrait-plaid-shirt-560.webp 560w, assets/home-scott-portrait-plaid-shirt-840.webp 840w, assets/home-scott-portrait-plaid-shirt-1152.webp 1152w">
-      <img src="assets/home-scott-portrait-plaid-shirt-840.jpg" srcset="assets/home-scott-portrait-plaid-shirt-560.jpg 560w, assets/home-scott-portrait-plaid-shirt-840.jpg 840w, assets/home-scott-portrait-plaid-shirt-1152.jpg 1152w" sizes="(max-width: 860px) min(520px, calc(100vw - 3rem)), 464px" alt="Scott Whiting smiling outdoors in a blue plaid shirt, with pine trees behind him" width="1152" height="1398"
-      loading="lazy" decoding="async">
-    </picture>
-        </figure>
+    <section class="tone-light mission">
+      <div class="wrap">
         <div class="split-copy prose measure">
           <h2 class="section-heading">The Mission at Hand</h2>
           <p>As stated in Grand View’s mission: “Grand View exists to glorify God by serving local churches, through using the unique atmosphere of camp to display the good news of Jesus Christ.”</p>
@@ -126,6 +144,7 @@
     <section class="contact">
       <h2>Feel Free to Contact Me</h2>
       <p>If you ever want to get in contact with me about anything, feel free to send an email to <a href="mailto:scott@grandviewcamp.org">scott@grandviewcamp.org</a>. Would love to hear from you.</p>
+      <p>You can also <a href="mailto:scott@grandviewcamp.org?subject=Praying%20for%20you%20at%20Grand%20View">tell me you are praying</a>, or <a href="mailto:scott@grandviewcamp.org?subject=Add%20me%20to%20your%20prayer%20updates">join my prayer updates</a>.</p>
     </section>
   </main>
   <footer class="site-footer">

@@ -1,0 +1,188 @@
+/* Support page giving flow.
+   Linked only from support/index.html. Revert the support commit to
+   restore the earlier letter-first layout and drop this file. */
+
+.giving {
+  margin-top: var(--nav-height);
+  background: linear-gradient(180deg, #eef3ee 0%, #faf8f3 58%);
+  color: var(--ink);
+}
+
+.giving-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 24rem);
+  grid-template-areas:
+    "copy panel"
+    "wheel panel";
+  column-gap: 2.75rem;
+  row-gap: 1.1rem;
+  align-items: center;
+  padding-top: 2.6rem;
+  padding-bottom: 2.4rem;
+}
+
+.giving-copy {
+  grid-area: copy;
+}
+
+.partner-panel {
+  grid-area: panel;
+}
+
+.giving-wheel {
+  grid-area: wheel;
+}
+
+.giving h1 {
+  margin: 0.15rem 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--pine);
+  text-wrap: balance;
+}
+
+.giving-lead {
+  margin: 0;
+  max-width: 38em;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.giving-wheel .tracker {
+  margin: 0;
+  text-align: center;
+}
+
+.partner-panel {
+  background: #fffdf8;
+  border: 1px solid rgba(30, 58, 40, 0.1);
+  border-radius: 18px;
+  padding: 1.35rem 1.25rem 1.15rem;
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
+}
+
+.partner-panel h2 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pine);
+}
+
+.partner-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.7rem;
+  padding: 0.85rem 1rem;
+  min-height: 44px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--pine);
+  background: var(--sage-wash);
+  border: 1px solid transparent;
+  border-left: 4px solid var(--gold);
+}
+
+.partner-option:hover,
+.partner-option:focus-visible {
+  background: #f8efd4;
+  border-color: rgba(229, 169, 60, 0.85);
+  color: var(--pine);
+}
+
+.partner-option-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.partner-option-copy {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.partner-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.partner-note + .partner-note {
+  margin-top: 0.65rem;
+}
+
+.partner-note a {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.letter-panel {
+  background: var(--cream);
+}
+
+.letter-panel .wrap {
+  padding-top: 0.4rem;
+  padding-bottom: 3.25rem;
+}
+
+.letter-card {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.2rem 2.1rem 1.6rem;
+  background: #fffdf8;
+  border: 1px solid rgba(30, 58, 40, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
+}
+
+.letter-card h2 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pine);
+  text-wrap: balance;
+}
+
+.letter-card .prose {
+  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.letter-card .signoff {
+  margin-top: 1.4rem;
+}
+
+.letter-card .signature {
+  font-style: italic;
+  font-size: 1.25em;
+}
+
+@media (max-width: 860px) {
+  .giving-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "copy"
+      "panel"
+      "wheel";
+    row-gap: 1.35rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .giving-wheel .tracker {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .letter-card {
+    padding: 1.5rem 1.15rem 1.3rem;
+  }
+}
