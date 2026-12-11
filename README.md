@@ -19,8 +19,11 @@ The custom domain `https://scottyatcamp.com/` comes later. Do not add a `CNAME` 
 | `home/` | A short redirect to the home page, so `/` and `/home/` are not two copies of the same page |
 | `404.html` | The page people see when a link misses |
 | `css/styles.css` | All of the styling |
+| `js/site-config.js` | The numbers and dates to edit: support percentage, prayer badge, answered prayers, and camp season |
 | `js/nav.js` | Mobile menu, and the snippet that keeps the copyright year current |
-| `js/support-tracker.js` | The support ring. The two numbers to edit are at the top |
+| `js/support-tracker.js` | The support ring. It reads `js/site-config.js` and shows a percentage only |
+| `js/season-countdown.js` | The camp countdown on the home page |
+| `js/site-badges.js` | The “Updated …” badges and the answered-prayers card |
 | `js/prayer-notes.js` | Turns a `[Praise: ...]` note into a highlighted callout |
 | `assets/` | Photos, the Grand View logo, favicons, and the share image |
 | `favicon.ico` | Browser tab icon |
@@ -41,9 +44,23 @@ Then open http://localhost:8000/ .
 
 ## Edit the prayer requests
 
-Open `prayer/index.html`. The dated line is the heading that starts `Prayer Requests from Me`. Change the date when you update the list, and edit the items inside the list.
+Open `prayer/index.html`. The dated line is the heading that starts `Prayer Requests from Me`. Change the date when you update the list, and edit the items inside the list. Then open `js/site-config.js` and set `prayer.lastUpdated` to that same date so the “Updated …” badge matches.
 
-To mark something God has already done, keep it in the same list item and add a note in brackets:
+The newest list stays at the top. When you replace it, move the old list into the **Past updates** section at the bottom of the prayer page. That section is closed until someone opens it.
+
+The answered-prayers card is also driven by `js/site-config.js`:
+
+```js
+prayer: {
+  lastUpdated: "December 11th, 2026",
+  answeredCount: 1,
+  answeredHighlights: ["Truck paid off"]
+}
+```
+
+`answeredCount` is the number on the card. `answeredHighlights` are the short lines under it. Add a line when God answers another prayer, and increase the count to match.
+
+To mark something God has already done inside a request, keep it in the same list item and add a note in brackets:
 
 ```html
 <li>Pray for the summer crew. [Praise: the walk-in cooler is repaired.]</li>
@@ -51,16 +68,45 @@ To mark something God has already done, keep it in the same list item and add a 
 
 The page turns `[Praise: ...]` into a highlighted praise note. The words stay in the HTML, so you can keep editing them like any other sentence.
 
-## Update the support numbers
+## Update the support percentage
 
-Open `js/support-tracker.js`. The only numbers you need are at the top:
+Open `js/site-config.js`. The support block is:
 
 ```js
-var SUPPORT_RAISED = 0;
-var SUPPORT_GOAL = 15000;
+support: {
+  raised: 0,
+  goal: 15000,
+  lastUpdated: "Dec 2026"
+}
 ```
 
-`SUPPORT_RAISED` is dollars already given. `SUPPORT_GOAL` is the goal in dollars. Save the file and refresh the Support page. The ring, the percentage, and the “$X of $15,000” line all come from those two numbers.
+`raised` is dollars already given. `goal` is the goal in dollars. The home page and the Support page show only the percentage (`raised` divided by `goal`), from 0% to 100%. They never show a dollar amount. At 0% the wheel also says “Just getting started.” Change `lastUpdated` when you want the Support badge to show a new month, for example `"Jan 2027"`.
+
+Save the file and refresh. Both wheels, including the smaller one on the home page, read this same block.
+
+## Update camp dates
+
+The home page counts down to Teen 1, says “Camp in session” during the summer, and then moves to the next summer in the list. Dates are America/Phoenix local dates. Phoenix does not observe daylight saving.
+
+In `js/site-config.js`, the current season is:
+
+```js
+{
+  year: 2027,
+  start: "2027-06-07",
+  startLabel: "June 7, 2027",
+  startName: "Teen 1",
+  end: "2027-07-30",
+  endLabel: "July 30, 2027",
+  endName: "TGC Week 2"
+}
+```
+
+`start` is the first day of Teen 1. `end` is the last day of the season. When Grand View publishes the next summer, add another object like that one to the `seasons` list. You can leave the old summer in the list. After the current `end` date, the countdown uses the next season automatically.
+
+If the `end` date has passed and no later season is listed, the page says “Next summer dates coming soon.”
+
+Without JavaScript, the home page shows the plain sentence “Teen 1 starts June 7, 2027.” If you change the Teen 1 date, update that sentence in `index.html` as well.
 
 ## Add or replace a photo
 

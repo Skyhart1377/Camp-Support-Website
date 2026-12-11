@@ -132,17 +132,69 @@ def main():
     support = pages["support/index.html"]
     if 'role="progressbar"' not in support or "aria-valuenow" not in support or "aria-valuetext" not in support:
         fail("support page progress wheel is missing progressbar semantics")
-    if "$0 of $15,000" not in support:
-        fail("support page should show a readable $0 of $15,000 label")
+    if 'aria-valuemax="100"' not in support or 'aria-valuetext="0 percent"' not in support:
+        fail("support progress should be expressed as a percentage")
+    if 'aria-label="Support goal progress: 0 percent"' not in support:
+        fail("support progress name should stay percentage-only")
+    if re.search(r"\$\s*\d", support) or "$" in support:
+        fail("support page must not show a dollar amount")
+    if "0%" not in support or "Just getting started" not in support:
+        fail("support page should show 0% and the getting-started line")
+    for mark in ("25", "50", "75"):
+        if f'data-milestone="{mark}"' not in support:
+            fail(f"support wheel should mark {mark}%")
     if 'r="117"' not in support:
         fail('support wheel circle should keep r="117"')
+    if 'src="../js/site-config.js"' not in support:
+        fail("support page should load js/site-config.js")
+
+    if re.search(r"\$\s*\d", index) or "$" in index:
+        fail("home page must not show a dollar amount")
+    if 'class="countdown-fallback"' not in index or "Camp in session" not in index:
+        fail("home page needs a no-JS countdown fallback and the in-session state")
+    if "Next summer dates coming soon" not in index:
+        fail("home page needs the next-summer countdown fallback")
+    if 'src="js/site-config.js"' not in index or 'src="js/season-countdown.js"' not in index:
+        fail("home page should load the camp countdown")
+
+    prayer = pages["prayer/index.html"]
+    if "Prayer Requests from Me" not in prayer:
+        fail("prayer page should keep Scott's prayer heading")
+    if "<details" not in prayer or "Past updates" not in prayer:
+        fail("prayer page should include a Past updates disclosure")
+    if "data-answered-card" not in prayer or 'src="../js/site-config.js"' not in prayer:
+        fail("prayer page should load the answered-prayer card from js/site-config.js")
+    for sentence in (
+        "Pray that every camper who steps foot on this property",
+        "official Kitchen Director role",
+        "wonderful young woman named Kaitlyn",
+        "Student-Staff program",
+        "committed member of my local church family",
+    ):
+        if sentence not in prayer:
+            fail("prayer request text changed: " + sentence)
+
+    config = read("js/site-config.js")
+    if "raised:" not in config or "goal:" not in config or "lastUpdated:" not in config:
+        fail("support numbers should live in js/site-config.js")
+    if "answeredCount:" not in config or "answeredHighlights:" not in config:
+        fail("answered prayers should live in js/site-config.js")
+    if "2027-06-07" not in config or "2027-07-30" not in config:
+        fail("js/site-config.js should list the Summer 2027 camp dates")
 
     tracker = read("js/support-tracker.js")
-    head = "\n".join(tracker.splitlines()[:12])
-    if "var SUPPORT_RAISED" not in head or "var SUPPORT_GOAL" not in head:
-        fail("SUPPORT_RAISED and SUPPORT_GOAL should stay at the top of js/support-tracker.js")
     if "735.13" not in tracker:
         fail("support tracker circumference should stay in sync with the SVG circle")
+    if "$" in tracker:
+        fail("support tracker should not format dollar amounts")
+    if "SITE_CONFIG" not in tracker:
+        fail("support tracker should read js/site-config.js")
+    if "prefers-reduced-motion" not in tracker or "prefers-reduced-motion" not in read("js/season-countdown.js"):
+        fail("countdown and support wheel should respect prefers-reduced-motion")
+
+    about = pages["about-me/index.html"]
+    if 'class="timeline"' not in about:
+        fail("about page should include the milestone timeline")
     css = read("css/styles.css")
     if "#2b538f" in css or "735.13" not in css:
         fail("styles.css should use the brand palette and the same ring circumference")

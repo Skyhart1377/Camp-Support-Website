@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scott Whiting | Scotty at Camp</title>
   <meta name="description" content="Scott Whiting cooks at Grand View Camp, where meals around the table help campers open their hearts to the gospel. Read his story, pray, or partner.">
-  <meta name="theme-color" content="#2c4724">
+  <meta name="theme-color" content="#1e3a28">
   <link rel="canonical" href="https://scottyatcamp.com/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'sha256-EA8mj+4WZxKMXp2f7lP7kQa40bTPeSyucH4n5T2LJVw='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -64,6 +64,53 @@
         <p class="hero-tagline">"Glorifying God by Serving<br>Local Churches"</p>
       </div>
     </section>
+    <div class="home-highlights">
+      <div class="wrap highlights-grid">
+        <article class="panel-card countdown-card" id="season-countdown" aria-labelledby="camp-season-heading">
+          <h2 id="camp-season-heading" class="card-kicker">Camp season</h2>
+          <p class="countdown-fallback">Teen 1 starts June 7, 2027.</p>
+          <div class="countdown-live" hidden>
+            <div data-state="countdown">
+              <p class="countdown-event" data-countdown-event aria-hidden="true">Teen 1</p>
+              <p class="visually-hidden" data-countdown-status></p>
+              <div class="countdown-grid" aria-hidden="true">
+                <p class="countdown-cell"><span class="countdown-num" data-days>0</span><span class="countdown-unit">Days</span></p>
+                <p class="countdown-cell"><span class="countdown-num" data-hours>00</span><span class="countdown-unit">Hours</span></p>
+                <p class="countdown-cell"><span class="countdown-num" data-minutes>00</span><span class="countdown-unit">Minutes</span></p>
+              </div>
+              <p class="countdown-date" data-countdown-date aria-hidden="true">June 7, 2027</p>
+            </div>
+            <div data-state="session" hidden>
+              <p class="countdown-session">Camp in session</p>
+              <p class="countdown-date" data-session-range>Through July 30, 2027</p>
+            </div>
+            <div data-state="fallback" hidden>
+              <p class="countdown-session">Next summer dates coming soon</p>
+            </div>
+          </div>
+        </article>
+        <article class="panel-card teaser-card" aria-labelledby="support-teaser-heading">
+          <h2 id="support-teaser-heading" class="card-kicker">Support goal</h2>
+          <div class="tracker tracker-compact" id="support-teaser" data-support-wheel>
+            <div class="tracker-ring">
+              <svg id="support-teaser-bar" viewBox="0 0 260 260" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 percent" aria-label="Support goal progress: 0 percent">
+                <circle class="tracker-face" cx="130" cy="130" r="108"></circle>
+                <circle class="tracker-track" cx="130" cy="130" r="117"></circle>
+                <circle class="tracker-progress" cx="130" cy="130" r="117"></circle>
+                <g aria-hidden="true">
+                  <circle class="tracker-tick" data-milestone="25" cx="247" cy="130" r="7"></circle>
+                  <circle class="tracker-tick" data-milestone="50" cx="130" cy="247" r="7"></circle>
+                  <circle class="tracker-tick" data-milestone="75" cx="13" cy="130" r="7"></circle>
+                </g>
+              </svg>
+            </div>
+            <p class="tracker-percent">0%</p>
+            <p class="tracker-note" data-support-note>Just getting started</p>
+          </div>
+          <a class="btn btn-support" href="support/">Partner with me</a>
+        </article>
+      </div>
+    </div>
     <div class="button-band">
       <div class="button-row">
         <a class="btn" href="about-me/">About Me</a>
@@ -106,5 +153,8 @@
     </a>
   </footer>
   <script src="js/nav.js"></script>
+  <script src="js/site-config.js"></script>
+  <script src="js/season-countdown.js"></script>
+  <script src="js/support-tracker.js"></script>
 </body>
 </html>
