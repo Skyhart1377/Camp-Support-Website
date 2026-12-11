@@ -65,15 +65,8 @@
     <section class="tone-light prayer">
       <div class="wrap">
         <p class="update-badge" data-update-badge="prayer"><span class="update-dot" aria-hidden="true"></span> Updated <span data-update-text>December 11th, 2026</span></p>
-        <aside class="answered-card" data-answered-prayers aria-labelledby="answered-kicker">
-          <p id="answered-kicker" class="answered-kicker">Answered prayers</p>
-          <p class="answered-count"><span data-answered-count>1</span> <span data-answered-noun>answered prayer</span></p>
-          <ul class="answered-list" data-answered-list>
-            <li>Truck paid off</li>
-          </ul>
-          <p class="answered-empty" data-answered-empty hidden>Answered prayers will be celebrated here.</p>
-        </aside>
-        <h2 class="prayer-heading">Prayer Requests from Me - December 11th, 2026</h2>
+        <p><a class="answered-badge" href="#past-updates" data-open-archive>Prayers answered (<span data-answered-count>1</span>)</a></p>
+        <h2 class="prayer-heading">Prayer Requests from Me</h2>
         <ul class="prayer-list">
           <li>Pray that every camper who steps foot on this property would leave spiritually refreshed and deeply impacted by the Word of God.</li>
           <li>I’m working toward stepping into the official Kitchen Director role here. Please pray I keep growing in leadership and responsibility as Kitchen Manager so that transition happens naturally in the Lord’s timing.</li>
@@ -81,10 +74,22 @@
           <li>Just recently, God has allowed me to enter a relationship with a wonderful young woman named Kaitlyn.  Prayers that I can be intentional as I interact with her as we both seek this dating relationship to reach marriage.</li>
           <li>Pray I stay deeply plugged in and keep growing as a committed member of my local church family.</li>
         </ul>
-        <details class="past-updates">
-          <summary>Past updates</summary>
+        <div class="page-tools">
+          <button class="share-page" type="button" data-share>Share this page</button>
+          <p class="share-status" data-share-status role="status" aria-live="polite"></p>
+        </div>
+        <details class="past-updates" id="past-updates" data-answered-prayers>
+          <summary>Past Updates — Prayers answered (<span data-answered-count>1</span>)</summary>
           <div class="past-updates-body">
-            <p>No earlier updates yet. When these requests change, the previous list stays here.</p>
+            <details class="season-group">
+              <summary><span class="season-label">Spring 2025</span><span class="season-rule" aria-hidden="true"></span></summary>
+              <article class="past-entry">
+                <p class="answered-pill">Answered</p>
+                <ul class="prayer-list">
+                  <li>The Lord recently provided a new-to-me truck, and I’m making payments on it. Pray those get knocked out quickly so I’m debt-free from it and can start saving toward a house in the next couple years.  [Praise: Due to the Lords providence, I have been able to fully save enough money in just 7 months to pay off the truck.  God is continuously good.]</li>
+                </ul>
+              </article>
+            </details>
           </div>
         </details>
       </div>
@@ -95,10 +100,12 @@
     <a class="footer-camp" href="https://www.grandviewcamp.org/" target="_blank" rel="noopener noreferrer">
       <img src="../assets/icon-link-white-28dp.png" alt="Grand View Camp website (opens in a new tab)" width="56" height="56" loading="lazy" decoding="async">
     </a>
+    <a class="back-to-top" href="#main">Back to top</a>
   </footer>
   <script src="../js/site-config.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/prayer-notes.js"></script>
   <script src="../js/status-badges.js"></script>
+  <script src="../js/share.js"></script>
 </body>
 </html>

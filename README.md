@@ -19,11 +19,13 @@ The custom domain `https://scottyatcamp.com/` comes later. Do not add a `CNAME` 
 | `home/` | A short redirect to the home page, so `/` and `/home/` are not two copies of the same page |
 | `404.html` | The page people see when a link misses |
 | `css/styles.css` | All of the styling |
-| `js/nav.js` | Mobile menu, and the snippet that keeps the copyright year current |
-| `js/site-config.js` | The one place for the support goal, prayer date, answered prayers, and camp dates |
+| `js/nav.js` | Mobile menu, the sticky gold header line, Back to top, and the copyright year |
+| `js/site-config.js` | The one place for the support goal, prayer date, answered-prayer count, and camp dates |
 | `js/support-tracker.js` | Draws the support rings from `js/site-config.js` |
 | `js/countdown.js` | Camp-season countdown on the home page |
-| `js/status-badges.js` | The “Updated …” badges and the answered-prayer count |
+| `js/status-badges.js` | The “Updated …” badges, the answered count, and the jump to Past Updates |
+| `js/milestones.js` | The About Me timeline and milestone carousel |
+| `js/share.js` | Share this page on Prayer and Support |
 | `js/prayer-notes.js` | Turns a `[Praise: ...]` note into a highlighted callout |
 | `assets/` | Photos, the Grand View logo, favicons, and the share image |
 | `favicon.ico` | Browser tab icon |
@@ -44,9 +46,9 @@ Then open http://localhost:8000/ .
 
 ## Edit the prayer requests
 
-Open `prayer/index.html`. The dated line is the heading that starts `Prayer Requests from Me`. Change the date when you update the list, and edit the items inside the list.
+Open `prayer/index.html`. The heading is `Prayer Requests from Me`. The date lives on the “Updated …” badge, which reads `prayer.lastUpdated` in `js/site-config.js`. Change that date when you update the list, and edit the items inside the current list.
 
-To mark something God has already done, keep it in the same list item and add a note in brackets:
+To mark something God has already done in the current list, keep it in the same list item and add a note in brackets:
 
 ```html
 <li>Pray for the summer crew. [Praise: the walk-in cooler is repaired.]</li>
@@ -54,9 +56,11 @@ To mark something God has already done, keep it in the same list item and add a 
 
 The page turns `[Praise: ...]` into a highlighted praise note. The words stay in the HTML, so you can keep editing them like any other sentence.
 
-The current list stays at the top. **Past updates** stays closed until someone opens it. When you post a new list, paste the old heading and the old items inside Past updates, then change the heading and the current items.
+The current list stays at the top. **Past Updates** stays closed at the bottom until someone opens it. The gold header reads `Past Updates — Prayers answered (N)`. `N` is `prayer.answeredCount` in `js/site-config.js`. A small “Prayers answered (N)” badge under the Updated line jumps down and opens that box.
 
-The “Updated …” badge and the answered-prayer card read `js/site-config.js`. Set `prayer.lastUpdated` to the same date as the heading. `answeredCount` is how many prayers you want to celebrate, and `answeredHighlights` is the short lines under that count. The truck payoff is the first one.
+Inside Past Updates, group older notes by season and year with a nested dropdown (`Spring 2025`, and so on). An entry that is an answered prayer gets `<p class="answered-pill">Answered</p>` just above its words. Other past entries do not. The truck payoff from spring 2025 is the first answered entry. Keep Scott’s wording as he wrote it, including the praise note.
+
+`answeredHighlights` in `js/site-config.js` is the short list of what God has done. Keep `answeredCount` equal to the number of Answered entries on the page.
 
 ## Update the support percentage
 
@@ -70,19 +74,23 @@ support: {
 }
 ```
 
-`raised` and `goal` are still dollars, but only so the page can divide them. The Support page and the smaller ring on the home page show the percentage and nothing else. They never show a dollar amount. At 0% the caption reads “Just getting started.” Gold ticks at 25%, 50%, and 75% light up once the percentage reaches each one. `lastUpdated` is the “Updated …” badge on the Support page.
+`raised` and `goal` are still dollars, but only so the page can divide them. Edit those two numbers at the top of `js/site-config.js`. The Support page and the small ring under “The Mission at Hand” on the home page show the percentage and nothing else. They never show a dollar amount, including in the screen-reader label. At 0% the caption reads “Just getting started.” Gold ticks at 25%, 50%, and 75% light up once the percentage reaches each one. `lastUpdated` is the “Updated …” badge on the Support page.
+
+Prayer and Support each have a **Share this page** button. On a phone it opens the share sheet when the browser has one. Otherwise it copies the page link and says “Link copied!”
 
 ## Camp dates
 
-Summer 2027 is already listed in `seasons` inside `js/site-config.js`. Teen 1 starts June 7, 2027, and the season runs through July 30, 2027. Those dates use Arizona time.
+Summer Camp 2027 is already listed in `seasons` inside `js/site-config.js`. The home countdown uses that name. Teen 1 starts June 7, 2027, and the season runs through July 30, 2027. Those dates use Arizona time.
 
 Before June 7, the home page counts days, hours, and minutes. From June 7 through July 30 it says “Camp in session” and does not tick. After July 30 it uses the next season in the list. If that summer is not listed yet, it says “Next summer dates coming soon.”
 
-To add a summer, copy the 2027 block and fill in the name, `start`, `end`, and the labels. Also change the plain sentence “Teen 1 starts June 7, 2027.” in `index.html`. That sentence is what people see if the countdown script does not run.
+To roll into 2028, copy the 2027 block and set `name` to `Summer Camp 2028`, with that summer’s real start and end. Leave the 2027 block in place. Also change the plain sentence “Teen 1 starts June 7, 2027.” in `index.html`. That sentence is what people see if the countdown script does not run.
 
 The countdown and the rings stay still if a visitor has asked their device to reduce motion.
 
-The milestone list on About Me is in `about-me/index.html`, in the list with the class `timeline`. The story paragraphs under the photos stay as they are.
+About Me is a horizontal timeline (`2019: College`, `2023: First Summer`, `2024: Full-Time`) above a carousel in `about-me/index.html`. The story paragraphs stay inside the slides. Arrow buttons, the timeline, the keyboard, and a swipe on a phone all move between milestones. Reduced motion jumps to the slide instead of animating.
+
+The header picks up a gold line once you scroll on a wide screen, and a **Back to top** link appears on longer pages.
 
 ## Add or replace a photo
 

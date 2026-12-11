@@ -51,3 +51,22 @@
   var nodes = document.querySelectorAll("[data-copyright-year]");
   for (var i = 0; i < nodes.length; i++) nodes[i].textContent = year;
 })();
+
+(function () {
+  var header = document.querySelector(".site-header");
+  var topLink = document.querySelector(".back-to-top");
+  if (!header && !topLink) return;
+
+  var desktop = window.matchMedia("(min-width: 721px)");
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (header) header.classList.toggle("is-scrolled", desktop.matches && y > 8);
+    if (topLink) topLink.classList.toggle("is-visible", y > 480);
+  }
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  if (desktop.addEventListener) desktop.addEventListener("change", onScroll);
+  else if (desktop.addListener) desktop.addListener(onScroll);
+})();
