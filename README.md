@@ -74,7 +74,7 @@ support: {
 }
 ```
 
-`raised` and `goal` are still dollars, but only so the page can divide them. Edit those two numbers at the top of `js/site-config.js`. The Support page and the small ring under “The Mission at Hand” on the home page show the percentage and nothing else. They never show a dollar amount, including in the screen-reader label. At 0% the caption reads “Just getting started.” Gold ticks at 25%, 50%, and 75% light up once the percentage reaches each one. `lastUpdated` is the “Updated …” badge on the Support page.
+`raised` and `goal` are still dollars, but only so the page can divide them. Edit those two numbers at the top of `js/site-config.js`. The Support page and the small ring beside the Summer Camp countdown on the home page show the percentage and nothing else. They never show a dollar amount, including in the screen-reader label. At 0% the caption reads “Just getting started.” Gold ticks at 25%, 50%, and 75% light up once the percentage reaches each one. `lastUpdated` is the “Updated …” badge on the Support page.
 
 Prayer and Support each have a **Share this page** button. On a phone it opens the share sheet when the browser has one. Otherwise it copies the page link and says “Link copied!”
 

@@ -1,4 +1,4 @@
-/* Support rings for the Support page and the home teaser.
+/* Support rings for the Support page and the home highlight.
    Change raised and goal in js/site-config.js. This file only turns those
    numbers into a percentage. It never writes a dollar amount.
    735.13 is the circumference of the circle with r="117" on the Support page.

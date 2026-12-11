@@ -100,6 +100,35 @@
   padding-bottom: 1.65rem;
 }
 
+.highlight-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.highlight-row .highlight-countdown {
+  max-width: none;
+  margin: 0;
+  height: 100%;
+}
+
+.highlight-support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.highlight-support .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.highlight-support .tracker-compact {
+  margin: 0;
+}
+
 .home-paths {
   background: var(--cream);
 }
@@ -154,12 +183,13 @@
   transform: translateY(-2px);
 }
 
-.mission .wrap {
-  padding-bottom: 0.35rem;
+.mission .measure {
+  margin-inline: auto;
 }
 
 .mission .section-heading {
   color: var(--forest-deep);
+  text-align: center;
 }
 
 @media (max-width: 860px) {
@@ -184,9 +214,8 @@
     justify-content: center;
   }
 
-  .mission .measure {
-    margin-left: auto;
-    margin-right: auto;
+  .highlight-row {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -1,27 +1,6 @@
 /* Support page.
-   The hero states what Scott needs. Under it, his letter sits beside
+   The hero is the page title. Under it, Scott's letter sits beside
    the percentage-only wheel and one PayPal button. */
-
-.support-hero {
-  min-height: clamp(17.5rem, 32vw, 22rem);
-}
-
-.support-hero .hero-copy {
-  width: min(44rem, 100%);
-}
-
-.support-hero .update-badge {
-  margin-bottom: 0.9rem;
-  background: var(--cream);
-  color: var(--pine);
-}
-
-.support-hero h1 {
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--cream);
-}
 
 .support-body {
   background: var(--cream);
@@ -89,6 +68,11 @@
   margin-inline: auto;
 }
 
+.support-aside .update-badge {
+  margin: 0 0 0.85rem;
+  background: var(--sage-wash);
+}
+
 .give-card {
   width: 100%;
   text-align: center;
@@ -99,10 +83,22 @@
 }
 
 .give-note {
-  margin: 0.8rem 0 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  margin: 0.95rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
   color: var(--ink);
+  text-align: start;
+}
+
+.give-note + .give-note {
+  margin-top: 0.75rem;
+}
+
+.give-note a {
+  font-weight: 700;
+  color: var(--pine);
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 861px) and (min-height: 760px) {
