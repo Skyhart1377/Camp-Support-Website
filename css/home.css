@@ -80,7 +80,68 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.15rem;
+  gap: 0.85rem 1.15rem;
+}
+
+/* Discreet percentage ring beside Read My Story. No card, fill, or border. */
+.home-hero-ring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem 0.65rem;
+  max-width: 100%;
+  margin: 0;
+  text-align: start;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.home-hero-ring .tracker-ring {
+  width: 72px;
+  flex: 0 0 72px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.home-hero-ring .tracker-track {
+  stroke: var(--sage-wash);
+}
+
+.home-hero-ring .tracker-progress {
+  stroke: var(--gold);
+}
+
+.home-hero-ring .tracker-tick {
+  fill: var(--gold);
+  stroke: var(--pine);
+  stroke-width: 1.6;
+}
+
+.home-hero-ring .tracker-tick.is-lit {
+  fill: var(--gold);
+  stroke: #122018;
+}
+
+.home-hero-ring .tracker-percent-center {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.home-hero-ring .tracker-caption {
+  flex: 1 1 6.75rem;
+  min-width: 6.75rem;
+  max-width: 9.5rem;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  text-transform: none;
 }
 
 .btn-gold {
@@ -98,58 +159,6 @@
 .home-highlights .wrap {
   padding-top: 1.85rem;
   padding-bottom: 1.65rem;
-}
-
-.highlights-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
-.home-highlights .highlight-countdown {
-  max-width: none;
-  margin: 0;
-  height: 100%;
-}
-
-.highlight-support {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  height: 100%;
-}
-
-.highlight-support .kicker {
-  margin-bottom: 0.65rem;
-}
-
-.highlight-support .tracker-compact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
-  max-width: 16rem;
-  margin: 0;
-}
-
-.highlight-support .tracker-ring {
-  width: 160px;
-}
-
-.highlight-support .tracker-percent-center {
-  font-size: 1.75rem;
-}
-
-.highlight-support .tracker-caption {
-  margin: 0;
-  max-width: 14rem;
-  font-size: 0.92rem;
-  letter-spacing: 0.01em;
-  text-transform: none;
 }
 
 .home-paths {
@@ -221,8 +230,7 @@
 
 @media (max-width: 860px) {
   .home-hero-grid,
-  .path-row,
-  .highlights-row {
+  .path-row {
     grid-template-columns: 1fr;
   }
 
@@ -246,6 +254,21 @@
 @media (max-width: 560px) {
   .home-hero-actions .btn-gold {
     width: min(100%, 16rem);
+  }
+
+  .home-hero-ring {
+    justify-content: center;
+  }
+}
+
+@media print {
+  .home-hero-ring .tracker-percent,
+  .home-hero-ring .tracker-caption {
+    color: #1b261e !important;
+  }
+
+  .home-hero-ring .tracker-track {
+    stroke: #8aa394 !important;
   }
 }
 

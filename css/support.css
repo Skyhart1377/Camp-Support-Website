@@ -1,27 +1,6 @@
 /* Support page.
-   The hero states what Scott needs. Under it, his letter sits beside
-   the percentage-only wheel and one PayPal button. */
-
-.support-hero {
-  min-height: clamp(17.5rem, 32vw, 22rem);
-}
-
-.support-hero .hero-copy {
-  width: min(44rem, 100%);
-}
-
-.support-hero .update-badge {
-  margin-bottom: 0.9rem;
-  background: var(--cream);
-  color: var(--pine);
-}
-
-.support-hero h1 {
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1.28;
-  color: var(--cream);
-}
+   A standard hero, then Scott's letter beside the percentage-only
+   wheel, the PayPal button, and the notes under it. */
 
 .support-body {
   background: var(--cream);
@@ -82,6 +61,14 @@
   border-top: 3px solid var(--gold);
   border-radius: 18px;
   box-shadow: 0 10px 24px rgba(30, 58, 40, 0.08);
+}
+
+.support-aside .update-badge {
+  align-self: center;
+  margin: 0;
+  background: var(--sage-wash);
+  color: var(--pine);
+  border: 1px solid rgba(76, 107, 87, 0.35);
 }
 
 .support-aside .tracker {
