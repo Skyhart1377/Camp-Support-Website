@@ -1,71 +1,102 @@
-/* Support tracker totals.
-   Change these two numbers, then refresh the Support page.
-     SUPPORT_RAISED  dollars received so far
-     SUPPORT_GOAL    fundraising goal, in dollars
-   The ring, the percentage, and the "$X of $15,000" label all update from these.
+/* Support rings for the Support page and the home teaser.
+   Change raised and goal in js/site-config.js. This file only turns those
+   numbers into a percentage. It never writes a dollar amount.
    735.13 is the circumference of the circle with r="117" on the Support page.
+   289.03 is the circumference of the compact circle with r="46".
 */
-var SUPPORT_RAISED = 0;
-var SUPPORT_GOAL = 15000;
-
 (function () {
-  var ring = document.getElementById("support-progress");
-  var bar = document.getElementById("support-progressbar");
-  var percentText = document.getElementById("support-percent");
-  var amountText = document.getElementById("support-amount");
-  var tracker = document.getElementById("support-tracker");
-  if (!ring || !bar || !percentText || !amountText || !tracker) return;
+  var FULL_RING = 735.13;
+  var COMPACT_RING = 289.03;
 
-  var raised = Number(SUPPORT_RAISED) || 0;
-  var goal = Number(SUPPORT_GOAL) || 0;
-  var percent = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
-  var circumference = 735.13;
-  var finalOffset = circumference - (circumference * percent) / 100;
-
-  function dollars(amount) {
-    var rounded = Math.max(0, Math.round(amount));
-    return "$" + String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  function percentFromConfig() {
+    var support = window.SITE_CONFIG && window.SITE_CONFIG.support;
+    var raised = support ? Number(support.raised) : 0;
+    var goal = support ? Number(support.goal) : 0;
+    if (raised !== raised || raised === Infinity || raised < 0) raised = 0;
+    if (goal !== goal || goal === Infinity || goal <= 0) return 0;
+    var percent = (raised / goal) * 100;
+    if (percent < 0) return 0;
+    if (percent > 100) return 100;
+    return percent;
   }
 
-  var label = dollars(raised) + " of " + dollars(goal);
-  percentText.textContent = percent + "%";
-  amountText.textContent = label;
-  bar.setAttribute("aria-valuemin", "0");
-  bar.setAttribute("aria-valuemax", String(Math.max(0, Math.round(goal))));
-  bar.setAttribute("aria-valuenow", String(Math.max(0, Math.round(raised))));
-  bar.setAttribute("aria-valuetext", label);
-  ring.style.setProperty("--tracker-offset", finalOffset + "px");
-  if (percent === 0) ring.setAttribute("stroke-linecap", "butt");
+  function animateCount(from, to, duration, onFrame, onDone) {
+    var start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      var t = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      onFrame(from + (to - from) * eased);
+      if (t < 1) window.requestAnimationFrame(frame);
+      else onDone();
+    }
+    window.requestAnimationFrame(frame);
+  }
 
-  var hasAnimated = false;
+  function setup(root) {
+    var ring = root.querySelector(".tracker-progress");
+    var bar = root.querySelector("[role='progressbar']");
+    var percentText = root.querySelector(".tracker-percent");
+    var caption = root.querySelector("[data-support-caption]");
+    var ticks = root.querySelectorAll(".tracker-tick");
+    if (!ring || !bar || !percentText) return;
 
-  function draw() {
-    if (hasAnimated) return;
-    hasAnimated = true;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      ring.style.strokeDashoffset = finalOffset + "px";
+    var circumference = root.classList.contains("tracker-compact") ? COMPACT_RING : FULL_RING;
+    var target = percentFromConfig();
+    var shown = Math.round(target);
+    var finalOffset = circumference - (circumference * target) / 100;
+    var started = false;
+
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(shown));
+    bar.setAttribute("aria-valuetext", shown + " percent");
+    bar.setAttribute("aria-label", "Support goal progress: " + shown + " percent");
+    ring.style.setProperty("--tracker-offset", finalOffset + "px");
+    ring.setAttribute("stroke-linecap", target === 0 ? "butt" : "round");
+    ring.classList.toggle("is-empty", target === 0);
+
+    function paint(value) {
+      var rounded = Math.round(value);
+      percentText.textContent = rounded + "%";
+      if (caption) caption.textContent = rounded === 0 ? "Just getting started" : "Support raised";
+      for (var i = 0; i < ticks.length; i++) {
+        var mark = Number(ticks[i].getAttribute("data-milestone"));
+        ticks[i].classList.toggle("is-lit", value >= mark);
+      }
+    }
+
+    function go() {
+      if (started) return;
+      started = true;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || target === 0) {
+        paint(target);
+        ring.style.strokeDashoffset = finalOffset + "px";
+        return;
+      }
+      paint(0);
+      ring.classList.add("is-drawn");
+      animateCount(0, target, 1500, paint, function () { paint(target); });
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      go();
       return;
     }
-    ring.classList.add("is-drawn");
-  }
 
-  if (!("IntersectionObserver" in window)) {
-    draw();
-    return;
-  }
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting && !hasAnimated) {
-          draw();
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          go();
           observer.disconnect();
+          return;
         }
-      });
-    },
-    { threshold: 0.6 }
-  );
+      }
+    }, { threshold: 0.35 });
+    observer.observe(root);
+  }
 
-  observer.observe(tracker);
+  var wheels = document.querySelectorAll("[data-support-wheel]");
+  for (var i = 0; i < wheels.length; i++) setup(wheels[i]);
 })();
