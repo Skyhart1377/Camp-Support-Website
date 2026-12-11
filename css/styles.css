@@ -1781,7 +1781,6 @@ body.nav-open .back-to-top {
 
   .support-grid,
   .prayer-grid,
-  .highlights-row,
   .path-row {
     grid-template-columns: 1fr !important;
   }
@@ -1798,7 +1797,8 @@ body.nav-open .back-to-top {
   .home-hero h1,
   .home-hero-tagline,
   .home-hero-lead,
-  .support-hero h1,
+  .home-hero-ring .tracker-percent,
+  .home-hero-ring .tracker-caption,
   .give-note,
   .quote-band,
   .quote-band p,
