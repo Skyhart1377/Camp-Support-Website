@@ -1,0 +1,25 @@
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  preview:
+    name: Site preview artifact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site-preview"
+          tar --exclude .git --exclude .github -cf - . | tar -xf - -C "$RUNNER_TEMP/site-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: ${{ runner.temp }}/site-preview
+          if-no-files-found: error
+          retention-days: 14
